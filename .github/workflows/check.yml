@@ -1,0 +1,23 @@
+name: Check
+
+# Checks only. Nothing is deployed from here and no secret is used:
+# deploy from your own machine, see docs/deploy.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the content schema and everything generated from it
+        run: npm ci && npm run check && npm test && npm run schema -- --check

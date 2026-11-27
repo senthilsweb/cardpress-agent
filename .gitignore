@@ -1,0 +1,11 @@
+.env
+.env.*
+private/
+.DS_Store
+node_modules/
+
+# Written by your own deployment: the ids of your organisation, workspace, agents and vault.
+# Keep a copy of the lock file somewhere private. Without it, `ant apply` creates new agents.
+claude-lock.json
+agent-manifest.json
+manifest*.json

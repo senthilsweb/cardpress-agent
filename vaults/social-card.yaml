@@ -1,0 +1,8 @@
+# The vault is only the container. It holds one credential: the CardPress API
+# key the agent presents to the studio's MCP endpoint. The deploy workflow adds
+# it from a GitHub secret; it is never stored in this repository.
+#
+# This vault is for a single-user install and for test sessions. With accounts
+# on, CardPress makes one vault per person so the agent acts as that person.
+type: vault
+display_name: social-card

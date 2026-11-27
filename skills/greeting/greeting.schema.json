@@ -1,0 +1,95 @@
+{
+  "title": "CardPress seasonal greeting",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "post"
+    },
+    "occasion": {
+      "type": "string",
+      "enum": [
+        "thanksgiving",
+        "diwali",
+        "new_year",
+        "chinese_new_year",
+        "other"
+      ]
+    },
+    "occasionName": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "audience": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "altText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "hashtags": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 100,
+        "pattern": "^[\\p{L}\\p{N}_]+$"
+      }
+    },
+    "eyebrow": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "signature": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "headlineOptions": {
+      "minItems": 2,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      }
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "kind",
+    "occasion",
+    "title",
+    "body",
+    "altText",
+    "hashtags",
+    "headline",
+    "headlineOptions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

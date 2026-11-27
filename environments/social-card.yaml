@@ -1,0 +1,10 @@
+name: social-card
+config:
+  type: cloud
+  networking:
+    type: limited
+    # No hosts and no shell or web tools. The one thing allowed is the tool
+    # server declared on the agent (CardPress): without this a session cannot
+    # be created.
+    allowed_hosts: []
+    allow_mcp_servers: true
