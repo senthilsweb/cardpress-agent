@@ -1,4 +1,7 @@
 # Tasks
+
+2026-11-28 (owner): posting by an agent is on hold; publishing stays with a person. The "confirmed post" test session is on hold.
+
 - [x] Agents: `social-card-coordinator`, `post-writer`, `article-writer`
 - [x] Skills: `card-design`, `linkedin-post`, `article`
 - [x] Rubrics: post, article
