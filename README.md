@@ -148,7 +148,7 @@ To release an update, check it and go back, follow [docs/deploy.md](docs/deploy.
   `article-writer` uses `claude-sonnet-5-5`, `greetings-writer` `claude-haiku-5-5`. Change `model.id` in an agent
   file to use another, and measure with `scripts/session-cost.sh`.
 - **Tiers:** the same agents on stronger models, for CardPress to offer per brand. Standard is the models above;
-  Strong (Sonnet 5.5, articles on Opus 5.5) and Best (Opus 5.5) are in [tiers/tiers.json](tiers/tiers.json), generated
+  Strong (Sonnet 5.5 for every role) is in [tiers/tiers.json](tiers/tiers.json), generated
   with `npm run tiers`. Stronger models cost more.
 - **More than a few pieces at once:** workflow runs are off
   (`workflows: {type: disabled}` on the coordinator), so it handles one post

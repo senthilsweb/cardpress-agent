@@ -49,7 +49,7 @@ jq -n \
   '# what CardPress shows beside a brand'"'"'s own guide: no front matter, no comments
   def shown: sub("^---\n[\\s\\S]*?\n---\n\\s*"; "") | gsub("<!--[\\s\\S]*?-->\n?"; "");
   {
-    version: 8,
+    version: 9,
     schema_version: $schema[0]["x-schemaVersion"],
     schema: $schema[0],
     agent_id: $agent,
@@ -64,8 +64,8 @@ jq -n \
       greeting: {ours: ($greetingStyle | shown), fixed: ($greetingRules | shown)}
     },
     outcomes: {
-      post:    {description: "Write a LinkedIn post and store it in the post draft.",  rubric: $post,    max_iterations: 3},
-      article: {description: "Write an article and store it in the article draft.",       rubric: $article, max_iterations: 3}
+      post:    {description: "Write a LinkedIn post and store it in the post draft.",  rubric: $post,    max_iterations: 3, pass_mark: 80},
+      article: {description: "Write an article and store it in the article draft.",       rubric: $article, max_iterations: 3, pass_mark: 80}
     }
   }' > "$out"
 

@@ -40,6 +40,14 @@ const headline = text(400);
 const options = z.array(headline).max(5);
 const note = text(500);
 const topic = z.string().max(100);
+/** The other words for the card, proposed with every piece: the coordinator draws those the layout shows. */
+const cardWords = {
+  eyebrow: z.string().max(200).optional(),
+  subtitle: z.string().max(600).optional(),
+  tag: z.string().max(100).optional(),
+  eyebrowOptions: z.array(z.string().min(1).max(200)).max(5).optional(),
+  subtitleOptions: z.array(z.string().min(1).max(600)).max(5).optional(),
+};
 
 export const PostResponse = z.strictObject({
   ...saved,
@@ -49,6 +57,7 @@ export const PostResponse = z.strictObject({
   altText: text(1000),
   headline,
   headlineOptions: options.optional(),
+  ...cardWords,
   topic: topic.optional(),
   note,
 });
@@ -62,6 +71,7 @@ export const ArticleResponse = z.strictObject({
   altText: text(1000),
   headline,
   headlineOptions: options.optional(),
+  ...cardWords,
   topic: topic.optional(),
   note,
 });

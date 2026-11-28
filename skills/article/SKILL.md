@@ -77,6 +77,17 @@ With a first draft, also write other options for the person to pick from: in
 the same limits as the field it could replace, and differs in angle, not in a
 word or two. Put them in the record and your report.
 
+## The other words on the card
+
+Write them with every piece, to be read together with the headline and to match the writing:
+
+- `eyebrow`: two to four words above the headline that name the subject or the series.
+- `subtitle`: one line under the headline that completes it, at most 120 characters.
+- `tag`: one or two words, such as the topic.
+- `eyebrowOptions` and `subtitleOptions`: two more of each, differing in angle.
+
+Someone else draws them: they go in the save and in your report.
+
 ## A revision
 
 Change what the task asks and nothing else. Return the whole article.
@@ -95,6 +106,11 @@ the whole body.
   "headline": "Words on the card",
   "titleOptions": ["Another title", "A third title"],
   "headlineOptions": ["Another angle"],
+  "eyebrow": "Above the headline",
+  "subtitle": "One line that completes the headline.",
+  "tag": "Topic",
+  "eyebrowOptions": ["Another", "A third"],
+  "subtitleOptions": ["Another line.", "A third line."],
   "summary": "One sentence on what the reader learns.",
   "body": "Opening paragraph.\n\n## First section\n\nText.",
   "altText": "One sentence describing the card.",
