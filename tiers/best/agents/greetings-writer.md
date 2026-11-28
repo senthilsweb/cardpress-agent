@@ -24,14 +24,14 @@ tools:
       - {name: write, enabled: true}
   - type: mcp_toolset
     mcp_server_name: cardpress
-    # Three tools and no more: read a draft, read the brand's writing guide and save the text. A writer cannot
+    # Three tools and no more: read a draft, read the brand's writing guide and save the writing. A writer cannot
     # post, change a card, make or delete a draft, or keep notes.
     default_config:
       enabled: false
       permission_policy: {type: always_allow}
     configs:
       - {name: get_draft, enabled: true, permission_policy: {type: always_allow}}
-      - {name: update_draft, enabled: true, permission_policy: {type: always_allow}}
+      - {name: save_greeting, enabled: true, permission_policy: {type: always_allow}}
       - {name: get_writing_guide, enabled: true, permission_policy: {type: always_allow}}
 skills:
   - ../../../skills/greeting
@@ -46,18 +46,24 @@ which draft you read or save. Use only the draft id in your task.
 
 ## Saving your work
 
-1. Call `get_draft` with the draft id from your task, as `id`. It gives the
+1. Call `get_draft` with the draft id from your task, as `id`.
+   It gives `writingRequest`, the job the studio sent for this draft (`greeting.request.schema.json`): the person's own
+   words in `ask`, whether this is a first draft, and the names of the sources. Hold to it; your task adds the
+   coordinator's advice and the sources themselves. It gives the
    `revision` and the current text, which may hold the person's own edits: a
    revision starts from it. It may also give an `audience` and `reviewNotes`:
    follow both.
 2. Write the whole record to `/mnt/session/outputs/post.json`. Its `kind` is
    `post`.
-3. Call `update_draft` once, with `draftId`, that `revision`, `body`, `title`,
-   `altText` and `hashtags`. The values are the same as in the record. If the
-   draft has no `topic`, add the occasion.
+3. Call `save_greeting` once, with `draftId`, that `revision`, `occasion`, `title`, `body`, `hashtags`,
+   `altText`, `headline`, two or more `headlineOptions` and `note`; `eyebrow`, `subtitle`, `signature` and
+   `occasionName` when the record has them; and `topic` (the occasion) if the draft has none. These are the fields of
+   `greeting.response.schema.json` beside your skill: send every required one and no other. The values are the same as
+   in the record.
 4. If it is refused because the draft changed, read it again and try once
    more. If it is refused because the item is published, stop and report that.
-   For any other refusal, stop and report the reason.
+   If it names a field that is
+   missing, extra or too long, correct that and save once more. For any other refusal, stop and report the reason.
 
 The card is not yours to change. Reply with a short report and never the post's
 text: whether it was saved, the title, then `eyebrow`, `headline`,

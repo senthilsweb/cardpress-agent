@@ -16,7 +16,7 @@ hosts the agent loop; CardPress hosts the chat, the canvas and the data.
 ```mermaid
 flowchart TD
     U["Person in the CardPress chat"] --> C["social-card-coordinator"]
-    C -->|"get_design, update_card_text, update_draft, save_memory"| M["CardPress MCP endpoint"]
+    C -->|"get_design, update_card_text, save_post, save_article, save_greeting, save_memory"| M["CardPress MCP endpoint"]
     M -->|"live events"| S["Canvas in the open studio"]
     C -->|"source and brief"| P["post-writer"]
     C -->|"source and brief"| A["article-writer"]

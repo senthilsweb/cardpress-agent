@@ -23,14 +23,14 @@ tools:
       - {name: write, enabled: true}
   - type: mcp_toolset
     mcp_server_name: cardpress
-    # Three tools and no more: read a draft, read the brand's writing guide and save the text. A writer cannot
+    # Three tools and no more: read a draft, read the brand's writing guide and save the writing. A writer cannot
     # post, change a card, make or delete a draft, or keep notes.
     default_config:
       enabled: false
       permission_policy: {type: always_allow}
     configs:
       - {name: get_draft, enabled: true, permission_policy: {type: always_allow}}
-      - {name: update_draft, enabled: true, permission_policy: {type: always_allow}}
+      - {name: save_post, enabled: true, permission_policy: {type: always_allow}}
       - {name: get_writing_guide, enabled: true, permission_policy: {type: always_allow}}
 skills:
   - ../skills/linkedin-post
@@ -50,18 +50,23 @@ number or a quote, leave it out.
 
 ## Saving your work
 
-1. Call `get_draft` with the draft id from your task, as `id`. It gives the
+1. Call `get_draft` with the draft id from your task, as `id`.
+   It gives `writingRequest`, the job the studio sent for this draft (`post.request.schema.json`): the person's own
+   words in `ask`, whether this is a first draft, and the names of the sources. Hold to it; your task adds the
+   coordinator's advice and the sources themselves. It gives the
    `revision` and the current text, which may hold the person's own edits: a
    revision starts from it.
    It may also give an `audience` to write for, and `reviewNotes`: what the
    person wants changed. Follow both.
 2. Write the whole record to `/mnt/session/outputs/post.json`.
-3. Call `update_draft` once, with `draftId`, that `revision`, `body`, `title`,
-   `altText` and `hashtags`. The values are the same as in the record. If the
-   draft has no `topic`, add one of a few words.
+3. Call `save_post` once, with `draftId`, that `revision`, `title`, `body`, `hashtags`, `altText`, `headline`
+   and `note`, for a first draft two `headlineOptions`, and `topic` if the draft has none. These are the fields of
+   `post.response.schema.json` beside your skill: send every required one and no other. The values are the same as
+   in the record.
 4. If it is refused because the draft changed, read it again and try once
    more. If it is refused because the item is published, stop and report that.
-   For any other refusal, stop and report the reason.
+   If it names a field that is
+   missing, extra or too long, correct that and save once more. For any other refusal, stop and report the reason.
 
 Reply with a short report and never the text: whether it was saved, the
 title, the `headline` for the
