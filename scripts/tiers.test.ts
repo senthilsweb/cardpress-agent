@@ -24,10 +24,10 @@ test("a tier differs from Standard only in its models and where its skills are",
 });
 
 test("the manifest lists the tiers that were applied, Standard first", () => {
-  const lock = { resources: { "./agents/social-card-coordinator.md": { id: "agent_1", version: "9" }, "./tiers/best/agents/social-card-coordinator.md": { id: "agent_3", version: "1" } } };
+  const lock = { resources: { "./agents/social-card-coordinator.md": { id: "agent_1", version: "9" }, "./tiers/strong/agents/social-card-coordinator.md": { id: "agent_3", version: "1" } } };
   const out = manifestTiers(lock);
-  assert.deepEqual(out.map((t) => [t.id, t.agent_id, t.agent_version]), [["standard", "agent_1", "9"], ["best", "agent_3", "1"]]);
-  assert.deepEqual(out[1].models.map((m) => m.model), ["Opus 5.5", "Opus 5.5", "Opus 5.5", "Opus 5.5"]);
+  assert.deepEqual(out.map((t) => [t.id, t.agent_id, t.agent_version]), [["standard", "agent_1", "9"], ["strong", "agent_3", "1"]]);
+  assert.deepEqual(out[1].models.map((m) => m.model), ["Sonnet 5.5", "Sonnet 5.5", "Sonnet 5.5", "Sonnet 5.5"]);
   assert.throws(() => manifestTiers({ resources: {} }), /Standard/);
 });
 
