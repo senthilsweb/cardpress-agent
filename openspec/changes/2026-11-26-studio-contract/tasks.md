@@ -1,5 +1,7 @@
 # Tasks
 
+2026-11-28 (owner): posting by an agent is on hold; publishing stays with a person. The "confirmed post" test session is on hold.
+
 Read [contract.md](contract.md) first. Do not deploy or push to `main` without the owner's go-ahead: a push to `main` runs the deploy workflow.
 
 ## Coordinator (`agents/social-card-coordinator.md`)
@@ -31,6 +33,9 @@ Read [contract.md](contract.md) first. Do not deploy or push to `main` without t
 - [x] `run-session.sh`: send the blocks; take `draftId` as an argument
 - [x] README: tool names, the two views, sources
 - [x] `openspec/project.md`: confirm it matches
+
+## Bug fix (for the next bug fix bolt)
+- [ ] Coordinator "Posting": say that the person publishes from Full preview; CardPress has no `publish_post` (needs an apply)
 
 ## Check
 - [x] `ant apply --dry-run` (needs the owner's approval and the real address)
