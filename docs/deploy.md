@@ -9,7 +9,8 @@ through a **manifest**. The whole release order, with the web app and backups, i
 - `.env` holds `ANTHROPIC_API_KEY` and `ANTHROPIC_WORKSPACE_ID` (git-ignored).
 - `ant` 2.x, `jq`, Node 24 and `fly`.
 - Your `claude-lock.json` from the last deploy, in this folder. A first deploy has none.
-- **If the content schema changed, deploy the CardPress web app first.** An older app refuses the new manifest.
+- **If the content schema or the manifest version changed, deploy CardPress first.** An older app refuses the new
+  manifest. Version 7 (tiers) needs a CardPress newer than `v0.6.0`.
 
 ## 1. Check and look at the plan
 
@@ -18,7 +19,7 @@ git switch main && git pull --ff-only
 npm ci && npm run check && npm test
 set -a; . ./.env; set +a
 export ANTHROPIC_CUSTOM_HEADERS="anthropic-workspace-id: $ANTHROPIC_WORKSPACE_ID"
-ant apply --dry-run agents environments vaults skills
+ant apply --dry-run agents tiers environments vaults skills
 ```
 
 Read the plan: only what you changed (and what references it) should be listed.
@@ -26,7 +27,7 @@ Read the plan: only what you changed (and what references it) should be listed.
 ## 2. Apply and build the manifest
 
 ```sh
-ant apply agents environments vaults skills
+ant apply agents tiers environments vaults skills
 scripts/build-manifest.sh manifest-$(date +%F-%H%M).json
 ```
 
@@ -47,6 +48,13 @@ Copy `claude-lock.json` to a private place. It is git-ignored and is the only re
 ## 5. Try it
 
 Start a **new** conversation (open ones keep their agent version). Each is paid.
+
+## Tiers
+
+`agents/` is the Standard tier. The others in `tiers/tiers.json` are the same agents on other models, generated into
+`tiers/<id>/agents/` by `npm run tiers`; the check fails if one is stale, so edit `agents/` and generate. To offer
+fewer tiers, leave `tiers` out of the apply (or name one folder, such as `tiers/strong`): the manifest lists only the
+tiers that were applied. A brand's tier is set in CardPress, under Settings, Brand assistant.
 
 ## Roll back
 

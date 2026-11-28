@@ -26,6 +26,8 @@ for f in agents/*.md; do
 done
 
 node schema/build.ts --check || exit 1
+# the tiers that were applied; Standard is agent_id
+tiers=$(node scripts/tiers.ts --manifest "$lock")
 schema="schema/out/content.schema.json"
 
 jq -n \
@@ -37,12 +39,14 @@ jq -n \
   --rawfile post rubrics/post.md \
   --rawfile article rubrics/article.md \
   --slurpfile schema "$schema" \
+  --argjson tiers "$tiers" \
   '{
-    version: 6,
+    version: 7,
     schema_version: $schema[0]["x-schemaVersion"],
     schema: $schema[0],
     agent_id: $agent,
     agent_version: $version,
+    tiers: $tiers,
     environment_id: $env,
     vault_id: $vault,
     mcp_server_url: $mcp,

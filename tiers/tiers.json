@@ -1,0 +1,5 @@
+[
+  {"id": "standard", "name": "Standard"},
+  {"id": "strong", "name": "Strong", "models": {"social-card-coordinator": "claude-sonnet-5-5", "post-writer": "claude-sonnet-5-5", "article-writer": "claude-opus-5-5", "greetings-writer": "claude-sonnet-5-5"}},
+  {"id": "best", "name": "Best", "models": {"social-card-coordinator": "claude-opus-5-5", "post-writer": "claude-opus-5-5", "article-writer": "claude-opus-5-5", "greetings-writer": "claude-opus-5-5"}}
+]
