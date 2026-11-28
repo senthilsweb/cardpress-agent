@@ -74,6 +74,11 @@ test("a reply is short and says how it ended", () => {
   for (const long of [{ message: "x".repeat(241) }, { points: ["a", "b", "c", "d", "e"] }, { next: "x".repeat(121) }, { outcome: "finished" }]) {
     assert.equal(ReportReplyInput.safeParse({ ...reply, ...long }).success, false);
   }
+  const asked = { ...reply, outcome: "needs_answer" as const, question: "Write the post as well?", answers: ["Yes", "No"] };
+  assert.equal(ReportReplyInput.safeParse(asked).success, true);
+  for (const answers of [[], [""], ["x".repeat(41)], ["a", "b", "c", "d", "e"]]) {
+    assert.equal(ReportReplyInput.safeParse({ ...asked, answers }).success, false);
+  }
 });
 
 test("every generated file and block is current", () => {
