@@ -5,7 +5,13 @@ description: Write one seasonal greeting or wish for a person to publish with a 
 
 # Writing a greeting
 
-The record is described in `greeting.schema.json`.
+The record you write for the grader is described in `greeting.schema.json`.
+
+## The request and the reply
+
+- **What you are asked:** `writingRequest` on the draft, as `greeting.request.schema.json` beside this file says.
+- **What you answer:** the input of `save_greeting`, as `greeting.response.schema.json` says. The studio refuses a reply with a
+  required field missing, a field it does not list, or a value over a limit.
 
 ## The house style
 

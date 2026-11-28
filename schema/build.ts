@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { outputs, placed, stale } from "./generate.ts";
+import { outputs, placed, stale, writingFiles } from "./generate.ts";
 
 const write = (path: string, text: string) => {
   mkdirSync(dirname(path), { recursive: true });
@@ -32,6 +32,8 @@ if (process.argv.includes("--check")) {
     const files = outputs();
     for (const name of ["content.schema.json", "tools.schema.json"]) write(join(studio, "internal", "content", name), files[name]);
     for (const name of ["content.ts", "content.schema.json"]) write(join(studio, "web", "src", "lib", "content", name), files[name]);
+    // the writing contracts: the server's save tools and requests are held to them
+    for (const name of Object.keys(writingFiles())) write(join(studio, "internal", "content", "writing", name), files[name]);
     console.log(`Copied into ${studio}`);
   }
 }

@@ -8,7 +8,7 @@
     "schema": "node schema/build.ts",
     "tiers": "node scripts/tiers.ts",
     "check": "tsc --noEmit",
-    "test": "node --test schema/content.test.ts schema/greeting.test.ts scripts/tiers.test.ts"
+    "test": "node --test schema/content.test.ts schema/greeting.test.ts schema/writing.test.ts scripts/tiers.test.ts"
   },
   "dependencies": { "zod": "^4.6.7" },
   "devDependencies": { "@types/node": "^26.6.6", "typescript": "^7.0.2" }

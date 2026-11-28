@@ -49,7 +49,7 @@ jq -n \
   '# what CardPress shows beside a brand'"'"'s own guide: no front matter, no comments
   def shown: sub("^---\n[\\s\\S]*?\n---\n\\s*"; "") | gsub("<!--[\\s\\S]*?-->\n?"; "");
   {
-    version: 7,
+    version: 8,
     schema_version: $schema[0]["x-schemaVersion"],
     schema: $schema[0],
     agent_id: $agent,

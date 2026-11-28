@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { Article, CardText, Post, SCHEMA_VERSION, Tools, metaOf, type FieldMeta, type Kind } from "./content.ts";
 import { GreetingRecord, greetingLines } from "./greeting.ts";
+import { Requests, Responses, WritingKind, plainLimits } from "./writing.ts";
 
 const DIALECT = "https://json-schema.org/draft/2020-12/schema";
 
@@ -118,6 +119,21 @@ export function withLimits(text: string, lines: string[], name = "limits"): stri
 const root = new URL("../", import.meta.url);
 const read = (path: string) => { try { return readFileSync(new URL(path, root), "utf8"); } catch { return ""; } };
 
+/** The request and the reply of each kind of writing, by file name. A reply's schema is its save tool's input. */
+export const writingFiles = (): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const k of WritingKind.options) {
+    for (const [half, model] of [["request", Requests[k]], ["response", Responses[k]]] as const) {
+      out[`${k}.${half}.schema.json`] = json({ $schema: DIALECT, title: `CardPress ${k} ${half}`, ...(bare(plain(model)) as object) });
+    }
+  }
+  out["writing-limits.json"] = json(plainLimits());
+  return out;
+};
+
+/** Which skill each kind's two files sit beside. */
+export const SKILLS: Record<string, string> = { post: "linkedin-post", article: "article", greeting: "greeting" };
+
 /** The generated files by name. content.ts is the models themselves, which CardPress's screens use. */
 export const outputs = (): Record<string, string> => ({
   "content.schema.json": json(contentSchema()),
@@ -125,6 +141,7 @@ export const outputs = (): Record<string, string> => ({
   "rubric-limits.md": rubricLimits(),
   "content.ts": readFileSync(new URL("./content.ts", import.meta.url), "utf8"),
   "greeting.schema.json": json({ title: "CardPress seasonal greeting", ...plain(GreetingRecord), $schema: DIALECT }),
+  ...writingFiles(),
 });
 
 /** Every file this repository holds that is generated in whole or in part, by its path from the top. */
@@ -139,6 +156,9 @@ export function placed(): Record<string, string> {
   ];
   for (const [path, lines] of blocks) files[path] = withLimits(read(path), lines);
   files["skills/greeting/greeting.schema.json"] = out["greeting.schema.json"];
+  for (const [kind, skill] of Object.entries(SKILLS)) {
+    for (const half of ["request", "response"]) files[`skills/${skill}/${kind}.${half}.schema.json`] = out[`${kind}.${half}.schema.json`];
+  }
   for (const path of ["rubrics/post.md", "skills/greeting/SKILL.md"]) files[path] = withLimits(files[path] ?? read(path), greetingLines(), "greeting-limits");
   return files;
 }

@@ -8,6 +8,12 @@ description: >-
 
 # Writing a LinkedIn post
 
+## The request and the reply
+
+- **What you are asked:** `writingRequest` on the draft, as `post.request.schema.json` beside this file says.
+- **What you answer:** the input of `save_post`, as `post.response.schema.json` says. The studio refuses a reply with a
+  required field missing, a field it does not list, or a value over a limit.
+
 ## The house style
 
 Before writing, call `get_writing_guide` with the draft id. The brand may have its own writing guide.
@@ -84,10 +90,9 @@ description of the edit.
 ## Saving
 
 Write this record to `/mnt/session/outputs/post.json`, then save the same
-values to the draft with `update_draft` (the record's `kind` and `note` stay in
-the file and your report, and `headline` goes in your report: it is put on the
-card by someone else). The grader reads the file, so it holds the whole
-body.
+values to the draft with `save_post`, adding `draftId` and `revision` and leaving out the record's `kind`. The
+`headline` is put on the card by someone else, so it goes in your report too. The grader reads the file, so it holds
+the whole body.
 
 ```json
 {
