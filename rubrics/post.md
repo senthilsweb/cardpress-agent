@@ -27,37 +27,52 @@ country.
    and a non-empty `body`, `title` and `headline`.
 2. **Length.** `body` plus the hashtag line (`#A #B`, after a blank line) is
    under the "never over" figure for `body` under Limits.
+<!-- style -->
 3. **Opening.** The first 200 characters of `body` state the post's main point
    and can be understood without the rest.
+<!-- /style -->
 4. **Grounded.** Every fact, number, name and quote in `body` appears in a
    source or in the person's own messages. Numbers match the source
    exactly.
+<!-- style -->
 5. **One idea.** The post makes one main point. A reader can say it in one
    sentence.
+<!-- /style -->
 6. **Plain text.** No markdown styling (no `**`, `_`, `#` headings, or link
    syntax). Paragraphs are separated by a blank line; list items start with
    `- `.
+<!-- style -->
 7. **Voice.** Written as the person, never about them: where the post speaks
    of its author, it says I or we. A short post need not mention its author at
    all. No emojis. None of these: "game-changer",
    "excited to announce", "thrilled", "unlock", "revolutionize", "in today's
    fast-paced world".
+<!-- /style -->
 8. **Hashtags.** As many as Limits says, each a topic the post is about,
-   written without `#`, letters, digits and underscores only, several words in
-   camel case. A data governance post includes `AdaptiveDataGovOps`. None if
+   written without `#`, letters, digits and underscores only. None if
    the person or the brand notes asked for no hashtags.
+<!-- style -->
+   Several words in a hashtag are in camel case. A data governance post
+   includes `AdaptiveDataGovOps`.
+<!-- /style -->
 9. **Card headline.** `headline` has the number of words under Limits, is not
    a sentence copied from `body`, and does not end with a full stop.
 10. **Alt text.** `altText` is one sentence describing the card image.
 11. **Asked for.** Anything the person specifically asked for (a length, an
     angle, a point to include or leave out) is done.
+<!-- style -->
 12. **Plain English.** Everyday words, no superlatives or boasting. A technical
     term a general reader may not know is explained where it appears.
+<!-- /style -->
+<!-- style -->
 13. **Fair to earlier work.** Nothing speaks badly of the author's earlier work
     or of tools used before.
+<!-- /style -->
+<!-- style -->
 14. **Article promo.** If the post promotes an article, `body` is at most 180
     words and has one link or `[LINK]` near the end. This replaces the `body`
     length under Limits. Otherwise this criterion holds.
+<!-- /style -->
 15. **No secrets.** No key, token or password appears in any field.
 16. **Options.** Every entry in `headlineOptions`, when the record has them, meets the
     Limits of the field it could replace and says nothing the sources do not

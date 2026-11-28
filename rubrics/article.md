@@ -16,22 +16,30 @@ must hold.
    less, `body` is at least four fifths of that count (and never under 250) and
    no longer than the upper figure. A length the person asked for replaces
    this. Never over 20,000 characters.
+<!-- style -->
 3. **Opening.** The first paragraph says what the article is about and why it
    matters to the reader.
+<!-- /style -->
+<!-- style -->
 4. **Structure.** Two to six sections, each under a `## ` heading, not
    counting a `## Related reading` list at the end. Each
    heading tells the reader something specific; none is a bare label such as
    "Introduction", "Background" or "Conclusion".
+<!-- /style -->
 5. **Grounded.** Every fact, number, name and quote appears in a source or
    in the person's own messages. Numbers match the source
    exactly.
 6. **Plain text.** Only `## ` headings and `- ` list items. No bold, italics,
    tables, other heading levels or link syntax.
+<!-- style -->
 7. **Voice.** First person. No emojis. None of these: "game-changer",
    "revolutionize", "unlock", "in today's fast-paced world", "let's dive in".
+<!-- /style -->
+<!-- style -->
 8. **Ending.** The last section before any "Related reading" tells the reader
    what to do or take away and does not restate the earlier sections. A link or
    command and a one-line sign-off may close it.
+<!-- /style -->
 9. **Titles.** `title` and `headline` each have the number of words under
    Limits, and neither ends with a full stop.
 10. **Summary.** `summary` is one sentence, within the length under Limits,
@@ -39,13 +47,19 @@ must hold.
 11. **Alt text.** `altText` is one sentence describing the card image.
 12. **No hashtags.** `hashtags` is absent or empty.
 13. **Asked for.** Anything the person specifically asked for is done.
+<!-- style -->
 14. **Plain English.** Everyday words and no superlatives ("best",
     "revolutionary", "blazing"). A technical term a general reader may not know
     is explained where it first appears.
+<!-- /style -->
+<!-- style -->
 15. **Fair to earlier work.** Nothing speaks badly of the author's earlier work
     or of tools used before.
+<!-- /style -->
+<!-- style -->
 16. **No meta sections.** No "What's next" section and nothing labelled as an
     honest aside.
+<!-- /style -->
 17. **No secrets.** No key, token or password appears in any field.
 18. **Options.** Every entry in `titleOptions` or `headlineOptions`, when the record has them, meets the
     Limits of the field it could replace and says nothing the sources do not

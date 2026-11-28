@@ -26,6 +26,8 @@ for f in agents/*.md; do
 done
 
 node schema/build.ts --check || exit 1
+# the tiers that were applied; Standard is agent_id
+tiers=$(node scripts/tiers.ts --manifest "$lock")
 schema="schema/out/content.schema.json"
 
 jq -n \
@@ -36,17 +38,31 @@ jq -n \
   --arg mcp "$mcp_url" \
   --rawfile post rubrics/post.md \
   --rawfile article rubrics/article.md \
+  --rawfile postStyle skills/linkedin-post/house-style.md \
+  --rawfile postRules skills/linkedin-post/SKILL.md \
+  --rawfile articleStyle skills/article/house-style.md \
+  --rawfile articleRules skills/article/SKILL.md \
+  --rawfile greetingStyle skills/greeting/house-style.md \
+  --rawfile greetingRules skills/greeting/SKILL.md \
   --slurpfile schema "$schema" \
-  '{
-    version: 6,
+  --argjson tiers "$tiers" \
+  '# what CardPress shows beside a brand'"'"'s own guide: no front matter, no comments
+  def shown: sub("^---\n[\\s\\S]*?\n---\n\\s*"; "") | gsub("<!--[\\s\\S]*?-->\n?"; "");
+  {
+    version: 7,
     schema_version: $schema[0]["x-schemaVersion"],
     schema: $schema[0],
     agent_id: $agent,
     agent_version: $version,
+    tiers: $tiers,
     environment_id: $env,
     vault_id: $vault,
     mcp_server_url: $mcp,
-    confirm_tools: ["publish_post"],
+    guides: {
+      post:     {ours: ($postStyle | shown),     fixed: ($postRules | shown)},
+      article:  {ours: ($articleStyle | shown),  fixed: ($articleRules | shown)},
+      greeting: {ours: ($greetingStyle | shown), fixed: ($greetingRules | shown)}
+    },
     outcomes: {
       post:    {description: "Write a LinkedIn post and store it in the post draft.",  rubric: $post,    max_iterations: 3},
       article: {description: "Write an article and store it in the article draft.",       rubric: $article, max_iterations: 3}

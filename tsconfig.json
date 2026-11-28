@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["schema/*.ts"]
+  "include": ["schema/*.ts", "scripts/*.ts"]
 }

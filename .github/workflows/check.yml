@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 24
       - name: Check the content schema and everything generated from it
-        run: npm ci && npm run check && npm test && npm run schema -- --check
+        run: npm ci && npm run check && npm test && npm run schema -- --check && npm run tiers -- --check
