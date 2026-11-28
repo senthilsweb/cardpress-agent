@@ -24,15 +24,19 @@ flowchart TD
     P -->|"post as JSON"| C
     A -->|"article as JSON"| C
     R["Outcome grader with a rubric"] -.->|"revise or pass"| C
-    C -->|"publish_post, after the person confirms"| M
-    M --> L["LinkedIn"]
+    P & A & G -->|"get_writing_guide"| M
+    U -->|"publishes"| L["LinkedIn"]
 ```
 
 - **Four agents.** The coordinator talks to the person. The three writers get a
   brief, save what they write straight to its draft and report back, so the
-  text is written once. A writer has two studio tools, read a draft and save
-  its text: it cannot post, change a card or delete anything, and every
-  version it replaces stays in the draft's history.
+  text is written once. A writer has three studio tools: read a draft, read
+  the brand's writing guide and save the text. It cannot post, change a card
+  or delete anything, and every version it replaces stays in the draft's
+  history.
+- **A brand's own style.** A guide written in CardPress (Settings, Writing
+  guides) takes the place of `house-style.md` for that brand. The record
+  format, limits, tools and safety rules stay.
 - **First drafts are graded.** The first post and the first article you ask
   for are each an [outcome](https://platform.claude.com/docs/en/managed-agents/define-outcomes):
   a separate grader checks the draft against [rubrics/post.md](rubrics/post.md)
@@ -43,8 +47,8 @@ flowchart TD
 - **Tools are the studio's own.** Everything the agent does goes through
   CardPress's MCP endpoint, as the signed-in person. The agent holds no
   LinkedIn credential; CardPress posts.
-- **Posting asks first.** `publish_post` pauses until the person clicks Post
-  in the chat. CardPress can be set to skip the click.
+- **A person publishes.** No agent can post: the person does that in the
+  studio.
 - **Memory is in CardPress.** Conversations and the notes the agent keeps
   about a brand are rows in CardPress's database (SQLite or Turso), not in an
   Anthropic memory store.

@@ -23,7 +23,7 @@ tools:
       - {name: write, enabled: true}
   - type: mcp_toolset
     mcp_server_name: cardpress
-    # Two tools and no more: read a draft and save its text. A writer cannot
+    # Three tools and no more: read a draft, read the brand's writing guide and save the text. A writer cannot
     # post, change a card, make or delete a draft, or keep notes.
     default_config:
       enabled: false
@@ -31,6 +31,7 @@ tools:
     configs:
       - {name: get_draft, enabled: true, permission_policy: {type: always_allow}}
       - {name: update_draft, enabled: true, permission_policy: {type: always_allow}}
+      - {name: get_writing_guide, enabled: true, permission_policy: {type: always_allow}}
 skills:
   - ../skills/greeting
 ---

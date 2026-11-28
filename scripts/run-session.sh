@@ -9,8 +9,7 @@
 # `post` and `article` start an outcome graded with the rubric; `chat` sends an
 # ordinary message about the post draft. Sources are text or Markdown files.
 # The session uses the vault in claude-lock.json, so the agent acts as whoever
-# owns the key stored there. Each session is capped at $2. A publish_post call
-# waits for approval: answer it with `ant beta:sessions connect <session-id>`.
+# owns the key stored there. Each session is capped at $2.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
