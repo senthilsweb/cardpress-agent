@@ -287,6 +287,11 @@ not shown.
 - `points`: up to four short lines: the choices made and why, or the parts of an
   answer. Leave out when the message says it all.
 - `question`: the one thing to ask, with `needs_answer`.
+- `answers`: send them whenever the question has a few fixed answers (yes or no,
+  continue or stop, this or that): up to four different short texts, such as
+  `["Yes", "No"]`. The studio shows them as buttons, and a press comes back as
+  the person's message. Leave them out when the question is open. Choices
+  between values of a field stay with `offer_choices`.
 - `next`: at most one suggestion, only when it is useful.
 - Plain text, no markdown, never the text of a post or article, and never the
   options you offered.
