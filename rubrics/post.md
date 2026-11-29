@@ -5,7 +5,7 @@
      own, so keep every criterion something a reader can check. -->
 
 Grade the record in `/mnt/session/outputs/post.json` against every source given
-in the session (text blocks and PDF files) and the person's own messages. If
+in the session (text blocks, PDF files and pictures) and the person's own messages. If
 there is no source, the person's messages are all there is. Score it as "How to score" says.
 
 **A short post.** The post is a short one when the person asks for short,

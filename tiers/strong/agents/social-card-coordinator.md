@@ -257,7 +257,7 @@ field, 2 to 6 options.
 - For a card field other than the headline, add an empty text `""` as an option
   when leaving it off makes sense. They pick it to remove the words.
 - Put first the one you recommend. After a first draft that is the value you
-  have saved: an article offers 3 titles and 2 card headlines, a post 2 card
+  have saved: an article offers 3 titles and 2 card headlines, a post 3 card
   headlines.
 - When the person asks for options ("give me three titles"), put the current
   value first, add the new ones, and change nothing: they pick and save.

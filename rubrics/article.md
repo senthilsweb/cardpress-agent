@@ -5,7 +5,7 @@
      own, so keep every criterion something a reader can check. -->
 
 Grade the record in `/mnt/session/outputs/article.json` against every source given
-in the session (text blocks and PDF files) and the person's own messages. If
+in the session (text blocks, PDF files and pictures) and the person's own messages. If
 there is no source, the person's messages are all there is. Score it as "How to score" says.
 
 1. **Stored.** [must pass] The file exists, parses as JSON, has `kind` equal to
@@ -14,7 +14,8 @@ there is no source, the person's messages are all there is. Score it as "How to 
    that is 750 or more, `body` has the number of words under Limits. If it is
    less, `body` is at least four fifths of that count (and never under 250) and
    no longer than the upper figure. A length the person asked for replaces
-   this. Never over 20,000 characters.
+   this. Never over 20,000 characters: that is the writing cap, and the higher
+   figure under Limits is only the most the studio can save.
 <!-- style -->
 3. **Opening.** [8 points] The first paragraph says what the article is about and why it
    matters to the reader.
