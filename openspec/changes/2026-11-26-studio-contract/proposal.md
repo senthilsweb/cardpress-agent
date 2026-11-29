@@ -1,6 +1,6 @@
 # Follow the studio contract (version 3)
 
-**Status:** files changed; not tried against a real session. Nothing is deployed.
+**Status:** deployed and tried in test sessions (`results-2026-11-25.md`, `results-2026-11-25-v5.md`); open checks are in `tasks.md`. Later changes replace parts of `contract.md`.
 
 ## Why
 The CardPress change was checked against the app's code and corrected, and the studio screen is being restructured. The agents,

@@ -1,7 +1,8 @@
 # A greetings writer
 
-**Status:** built and applied (agent version 7), not yet tried with a real session. Proposed and ready to build (the owner's decision of 2026-11-26: greetings get their own schema and subagent,
-and the coordinator hands the work to it). Not built.
+**Status:** built and applied (agent version 7); no paid test is recorded. Since `2027-01-10-writing-contracts` the writer saves with `save_greeting`, not `update_draft`.
+
+The owner's decision of 2026-11-26: greetings get their own schema and subagent, and the coordinator hands the work to it.
 
 ## Why
 Greetings are short, tied to an occasion and written to different rules from LinkedIn posts. Keeping them apart keeps the

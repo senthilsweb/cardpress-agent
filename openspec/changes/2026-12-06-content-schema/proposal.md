@@ -1,6 +1,6 @@
-# Content schema (draft for review)
+# Content schema
 
-**Status:** proposed. Nothing is applied or deployed.
+**Status:** built and released; agents applied with the content schema on 2026-11-26. Open items are in `tasks.md`.
 
 This project will own the **typed models** of CardPress content, in Zod (`schema/content.ts`), revised 2026-11-25 at the owner's request for strongly typed models. `npm run schema` generates `schema/out/content.schema.json`, the tool inputs (`tools.schema.json`) and the rubric limit lines. Nothing there is edited by hand. `content.schema.draft.json` beside this file shows the shape of the generated schema. The studio's
 `openspec/changes/2026-12-06-content-schema` holds the full proposal and field table, and

@@ -1,5 +1,7 @@
 # Agent
 
+> Historical. The agent now changes only the card's words (no `update_design`), and a person publishes (no `publish_post`). See `2026-11-26-studio-contract` and `openspec/project.md`.
+
 ## ADDED Requirements
 
 ### Requirement: Design by conversation

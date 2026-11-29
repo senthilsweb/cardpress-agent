@@ -10,7 +10,7 @@ through a **manifest**. The whole release order, with the web app and backups, i
 - `ant` 2.x, `jq`, Node 24 and `fly`.
 - Your `claude-lock.json` from the last deploy, in this folder. A first deploy has none.
 - **If the content schema or the manifest version changed, deploy CardPress first.** An older app refuses the new
-  manifest. Version 7 (tiers) needs a CardPress newer than `v0.6.0`.
+  manifest. The manifest is version 9, which needs CardPress `v0.9.0` or newer.
 
 ## 1. Check and look at the plan
 
@@ -28,7 +28,8 @@ Read the plan: only what you changed (and what references it) should be listed.
 
 ```sh
 ant apply agents tiers environments vaults skills
-scripts/build-manifest.sh manifest-$(date +%F-%H%M).json
+mkdir -p ~/cardpress-manifests
+scripts/build-manifest.sh ~/cardpress-manifests/manifest-$(date +%F-%H%M).json
 ```
 
 Keep every manifest file outside the repository: it holds no secret, and it is the way back.
@@ -36,7 +37,7 @@ Keep every manifest file outside the repository: it holds no secret, and it is t
 ## 3. Give it to CardPress
 
 ```sh
-fly secrets set -a APP "CARDPRESS_AGENT_MANIFEST=$(jq -c . manifest-….json)"   # restarts the app
+fly secrets set -a APP "CARDPRESS_AGENT_MANIFEST=$(jq -c . ~/cardpress-manifests/manifest-….json)"   # restarts the app
 curl -s https://APP.fly.dev/api/v1/info                                        # agent "ready": true
 fly logs -a APP --no-tail | grep assistant: | tail -1
 ```
