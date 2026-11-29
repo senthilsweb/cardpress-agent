@@ -63,7 +63,8 @@ from what the person said.
 - Length follows the material. Aim for the words above; when the sources
   and the person's messages hold less than about 750 words, write about as
   much as they do and no less than 250. Never pad, never say a thing twice,
-  never over 20,000 characters.
+  never over 20,000 characters: that is the writing cap, and the higher figure
+  under Fields and limits is only the most the studio can save.
 
 ## The title, card headline, summary and alt text
 

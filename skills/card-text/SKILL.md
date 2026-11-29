@@ -77,10 +77,11 @@ The layout is the person's choice. Write for it.
 | Layout | What it shows |
 |---|---|
 | `hero`, `center` | `eyebrow`, `headline`, `subtitle` |
-| `cover` | `tag` and `headline` |
+| `cover` | `tag`, `eyebrow`, `headline`, `subtitle` |
 | `quote` | `headline` holds the quote, with `quoteAuthor` |
-| `stat` | `statValue`, with `headline` as what the number means |
-| `split` | `headline` and `subtitle` beside the person's photo |
+| `stat` | `eyebrow`, `statValue`, `headline` as what the number means, `subtitle` |
+| `split` | `eyebrow`, `headline`, `subtitle` beside the person's photo |
+| `greeting` | `eyebrow`, `headline`, `subtitle`, `signature` |
 
 - If a field the layout needs is empty, fill it from the conversation or ask.
 - If the person asks for words in a field the layout does not show, set it and
