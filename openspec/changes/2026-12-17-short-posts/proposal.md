@@ -1,6 +1,6 @@
 # Short posts and greetings pass the check
 
-**Status:** files changed; not applied, not tried with a real session.
+**Status:** applied with the agent releases of 2026-11-28. No paid test is recorded.
 
 ## Why
 On 2026-11-26 a Thanksgiving post asked for as "short, minimal content" failed the check after three revision rounds: the

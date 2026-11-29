@@ -1,5 +1,7 @@
 # Agent
 
+> Since `2027-01-10-writing-contracts` writers save with `save_post`, `save_article` or `save_greeting`, not `update_draft`.
+
 ## MODIFIED Requirements
 
 ### Requirement: Design by conversation

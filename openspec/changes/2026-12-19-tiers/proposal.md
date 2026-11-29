@@ -1,10 +1,12 @@
 # Tiers: the same agents on stronger models
 
-**Status:** asked for by the owner on 2026-11-28; built, not applied.
+**Status:** asked for by the owner on 2026-11-28; released with CardPress `v0.6.1` and applied the same day (manifest version 7, three tiers). Changed by `2027-01-11-scored-grading`: Strong is Sonnet 5.5 for every role, there is no Best tier, and the manifest is version 9.
 
 CardPress lets an administrator choose a tier per brand
 (`2027-01-06-brand-assistant-settings` there). A session can replace only the coordinator's model, never a writer's, so
 a tier is a whole set of agents.
+
+As first built:
 
 | Tier | Coordinator | Post and greetings writers | Article writer |
 |---|---|---|---|
@@ -25,5 +27,5 @@ a tier is a whole set of agents.
 - [x] Writing guides: skills, writers' tools, rubric marks, manifest; the publishing correction
 - [x] Generator, check and tests; manifest version 7; docs
 - [x] Preview of the apply: 8 agents to create, nothing else changed
-- [ ] Apply and set the manifest (ask first)
+- [x] Apply and set the manifest: 2026-11-28 (coordinator version 10)
 - [ ] One real session on a stronger tier (ask first: it costs money)

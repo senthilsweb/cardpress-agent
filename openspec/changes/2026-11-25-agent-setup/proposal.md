@@ -1,7 +1,7 @@
 # Agent setup: coordinator, two writers, rubrics
 
-**Status:** files written; not deployed. Deploying waits for the CardPress MCP tools.
-**Partly replaced** by `2026-11-26-studio-contract`: follow that change first. In particular the agent no longer designs the card: it changes the card's words only, and the skill is `card-text`.
+**Status:** built; first deployed under `2026-11-26-studio-contract`. Kept as the record of the first design.
+**Partly replaced** by `2026-11-26-studio-contract`: follow that change first. In particular the agent no longer designs the card: it changes the card's words only, and the skill is `card-text`. Later changes also replaced the posting (`publish_post`; a person publishes), the models (see `tiers/tiers.json`) and the manifest.
 
 ## Why
 CardPress's chat is answered by one agent that can only suggest text. The aim is an assistant that designs the card by conversation, writes posts and articles to a checked standard, remembers a brand's preferences and can post. CardPress's project notes already expect the agents to live in their own repository.
